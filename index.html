@@ -1,0 +1,1634 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ударные и безударные гласные звуки — 2 класс</title>
+<style>
+  :root {
+    --ink: #0e2f4d;
+    --ink-soft: #46647c;
+    --blue: #1b4fa8;
+    --blue-bg: #edf4ff;
+    --blue-line: #2f6fd0;
+    --green: #14663a;
+    --green-bg: #ecf8f1;
+    --green-line: #2c9a5c;
+    --card: #ffffff;
+    --line: #dbe8f3;
+    --radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { font-size: clamp(15px, 0.55vw + 9px, 21px); }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Segoe UI", "Trebuchet MS", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, #f4f9fd 0%, #eef7f3 55%, #f7fbfe 100%);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(680px 460px at 10% 6%, rgba(47, 111, 208, .10), transparent 70%),
+      radial-gradient(680px 460px at 90% 94%, rgba(44, 154, 92, .10), transparent 70%);
+  }
+
+  /* ---------- Прогресс ---------- */
+  .progress {
+    position: relative;
+    z-index: 2;
+    height: 5px;
+    background: #e3edf6;
+    flex: 0 0 auto;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 12.5%;
+    border-radius: 0 5px 5px 0;
+    background: linear-gradient(90deg, #2f6fd0, #2c9a5c);
+    transition: width .45s cubic-bezier(.22, .8, .3, 1);
+  }
+
+  /* ---------- Слайды ---------- */
+  .deck { position: relative; z-index: 1; flex: 1 1 auto; overflow: hidden; }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: clamp(16px, 2.4vh, 34px) clamp(18px, 3.4vw, 64px);
+    display: none;
+  }
+
+  .slide.active {
+    display: block;
+    animation: slideIn .45s cubic-bezier(.22, .8, .3, 1);
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px) scale(.995); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .slide::-webkit-scrollbar { width: 10px; }
+  .slide::-webkit-scrollbar-thumb { background: #c9dcec; border-radius: 10px; }
+  .slide::-webkit-scrollbar-track { background: transparent; }
+
+  .slide-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 1.4vh, 20px);
+  }
+
+  /* ---------- Заголовки ---------- */
+  .slide-badge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #2f6fd0;
+    background: #e8f1fd;
+    border: 1px solid #cfe0f7;
+    padding: .45em 1em;
+    border-radius: 999px;
+  }
+
+  h1.slide-title {
+    font-size: clamp(1.55rem, 2.5vw + .5rem, 2.9rem);
+    line-height: 1.14;
+    letter-spacing: -.5px;
+    color: #0b2a45;
+    display: inline-block;
+    padding-bottom: .22em;
+    background-image: linear-gradient(90deg, #2f6fd0, #2c9a5c);
+    background-repeat: no-repeat;
+    background-size: 100% 6px;
+    background-position: 0 100%;
+  }
+
+  h2.slide-title {
+    font-size: clamp(1.3rem, 1.7vw + .55rem, 2.1rem);
+    line-height: 1.18;
+    letter-spacing: -.3px;
+    color: #0b2a45;
+    display: inline-block;
+    padding-bottom: .2em;
+    background-image: linear-gradient(90deg, #2f6fd0, #2c9a5c);
+    background-repeat: no-repeat;
+    background-size: 100% 5px;
+    background-position: 0 100%;
+  }
+
+  /* ---------- Реплики ведущих ---------- */
+  .say {
+    font-size: 1.08rem;
+    line-height: 1.62;
+    font-weight: 500;
+    padding: .85em 1.15em;
+    border-radius: 16px;
+    border-left: 6px solid transparent;
+  }
+
+  .say.blue {
+    background: var(--blue-bg);
+    border-left-color: var(--blue-line);
+    color: var(--blue);
+  }
+
+  .say.green {
+    background: var(--green-bg);
+    border-left-color: var(--green-line);
+    color: var(--green);
+  }
+
+  .say b { font-weight: 800; }
+
+  .say.ask {
+    border-left-style: dashed;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(44, 154, 92, .10);
+  }
+
+  /* ---------- Разное оформление ---------- */
+  .chips { display: flex; gap: .55em; flex-wrap: wrap; }
+
+  .chip {
+    width: 2.4em;
+    height: 2.4em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 12px rgba(20, 60, 100, .07);
+  }
+  .chip.c-blue { background: #e8f1fd; color: #1b4fa8; border: 2px solid #c6dbf8; }
+  .chip.c-green { background: #e9f7ef; color: #14663a; border: 2px solid #c4e7d3; }
+
+  /* Карточки со словами (замок / замо́к) */
+  .word-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(12px, 1.6vw, 26px);
+  }
+
+  .word-card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1em 1em .9em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .45em;
+    box-shadow: 0 10px 26px rgba(20, 60, 100, .07);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .word-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(20, 60, 100, .12); }
+
+  .art-svg { width: clamp(96px, 11vw, 150px); height: auto; display: block; }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .title-row .slide-title { max-width: 900px; }
+  .hero-art {
+    flex: 0 0 auto;
+    width: clamp(112px, 15vw, 190px);
+    height: auto;
+    filter: drop-shadow(0 10px 12px rgba(20, 60, 100, .12));
+    animation: bob 3.8s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  .scene-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75em;
+    flex-wrap: wrap;
+    padding: .6em 1em;
+    border: 1px solid #dbe8f3;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .72);
+  }
+  .scene-strip svg { width: clamp(42px, 5vw, 64px); height: auto; }
+  .scene-caption {
+    color: var(--ink-soft);
+    font-weight: 700;
+    font-size: .9rem;
+  }
+
+  .word-card .word {
+    font-size: clamp(1.35rem, 1.4vw + .8rem, 1.95rem);
+    font-weight: 800;
+    color: #0b2a45;
+    letter-spacing: .02em;
+  }
+
+  .word-card .word-note {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  /* Буквы со знаком ударения */
+  .word-visual { display: flex; gap: .5em; flex-wrap: wrap; align-items: flex-end; }
+
+  .ltr {
+    width: 2em;
+    height: 2.5em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #12314a;
+    background: #fff;
+    border: 2px solid #d3e2f2;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(20, 60, 100, .07);
+  }
+
+  .ltr.stress {
+    color: #1b4fa8;
+    background: #edf4ff;
+    border-color: #2f6fd0;
+    border-width: 2.5px;
+  }
+
+  /* Слоги */
+  .syll-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: clamp(12px, 1.4vw, 22px);
+  }
+
+  .syll-card {
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: .95em 1em;
+    display: flex;
+    flex-direction: column;
+    gap: .3em;
+    align-items: center;
+    box-shadow: 0 10px 26px rgba(20, 60, 100, .06);
+  }
+
+  .syll-word { font-size: 1.4rem; font-weight: 800; color: #0b2a45; }
+  .syll-split {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2f6fd0;
+    letter-spacing: .06em;
+  }
+  .syll-tag {
+    font-size: .85rem;
+    font-weight: 700;
+    color: #14663a;
+    background: #e9f7ef;
+    border-radius: 999px;
+    padding: .25em .9em;
+  }
+
+  /* Определение */
+  .definition {
+    background: linear-gradient(135deg, #e8f1fd, #e9f7ef);
+    border: 2px dashed #b9d5ef;
+    border-radius: var(--radius);
+    padding: 1em 1.3em;
+    font-size: clamp(1.05rem, .8vw + .85rem, 1.4rem);
+    font-weight: 700;
+    color: #0b2a45;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  /* Шаги */
+  .steps { list-style: none; display: flex; flex-direction: column; gap: .5em; }
+  .steps li {
+    display: flex;
+    align-items: center;
+    gap: .85em;
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: .6em 1em;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #12314a;
+    box-shadow: 0 6px 16px rgba(20, 60, 100, .05);
+  }
+  .step-num {
+    flex: 0 0 auto;
+    width: 1.9em;
+    height: 1.9em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: .95rem;
+    color: #fff;
+    background: linear-gradient(135deg, #2f6fd0, #2c9a5c);
+  }
+
+  /* Примеры */
+  .example-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: clamp(12px, 1.4vw, 22px);
+  }
+
+  .ex-card {
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: .8em 1.1em;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .8em;
+    flex-wrap: wrap;
+    box-shadow: 0 10px 24px rgba(20, 60, 100, .06);
+  }
+  .ex-word { font-size: 1.35rem; font-weight: 800; color: #0b2a45; }
+  .ex-note { font-size: .95rem; font-weight: 700; color: #2f6fd0; }
+
+  /* Викторина */
+  .quiz-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: clamp(10px, 1.2vw, 18px);
+  }
+
+  .quiz-item {
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: .7em 1em;
+    box-shadow: 0 8px 20px rgba(20, 60, 100, .06);
+  }
+
+  .quiz-word {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #0b2a45;
+  }
+
+  .quiz-answer {
+    display: none;
+    margin-top: .35em;
+    font-size: .98rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #14663a;
+    background: #eef9f3;
+    border-left: 4px solid #2c9a5c;
+    border-radius: 10px;
+    padding: .45em .7em;
+  }
+
+  .quiz-list.revealed .quiz-answer {
+    display: block;
+    animation: fadeIn .35s ease;
+  }
+
+  .reveal-btn {
+    align-self: flex-start;
+    font: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: .7em 1.6em;
+    border-radius: 999px;
+    border: 2px solid #2f6fd0;
+    background: #fff;
+    color: #1b4fa8;
+    cursor: pointer;
+    transition: .22s ease;
+    box-shadow: 0 8px 18px rgba(47, 111, 208, .16);
+  }
+  .reveal-btn:hover { background: #edf4ff; transform: translateY(-2px); }
+  .reveal-btn.is-open {
+    background: linear-gradient(135deg, #2f6fd0, #2c9a5c);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .stress-game {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: .5em .8em;
+    padding: .7em 1em;
+    border: 2px solid #cfe0f7;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #f3f8ff, #f1fbf5);
+  }
+  .game-title, .game-feedback { grid-column: 1 / -1; }
+  .game-title { font-size: 1.05rem; font-weight: 900; color: #0b2a45; }
+  .game-row { display: flex; align-items: center; justify-content: space-between; gap: .45em; flex-wrap: wrap; }
+  .game-word { min-width: 4.5em; font-weight: 900; font-size: 1.05rem; color: #1b4fa8; }
+  .syllable-choices { display: flex; gap: .3em; flex-wrap: wrap; }
+  .syllable-choice {
+    font: inherit;
+    font-weight: 800;
+    padding: .35em .6em;
+    font-size: .92rem;
+    border: 2px solid #c6dbf8;
+    border-radius: 12px;
+    color: #1b4fa8;
+    background: #fff;
+    cursor: pointer;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .syllable-choice:hover { transform: translateY(-2px); background: #edf4ff; }
+  .syllable-choice[aria-pressed="true"].correct {
+    color: #14663a;
+    background: #e9f7ef;
+    border-color: #2c9a5c;
+  }
+  .syllable-choice[aria-pressed="true"].incorrect {
+    color: #9c3d32;
+    background: #fff1ee;
+    border-color: #df8375;
+  }
+  .game-feedback { min-height: 1.4em; font-weight: 800; color: #46647c; }
+  .game-feedback.success { color: #14663a; }
+  .game-feedback.try-again { color: #9c5632; }
+
+  /* Проверочные пары */
+  .pair-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(12px, 1.4vw, 22px);
+  }
+
+  .pair {
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: .85em 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8em;
+    box-shadow: 0 10px 24px rgba(20, 60, 100, .06);
+    flex-wrap: wrap;
+  }
+  .pair .w { font-size: 1.3rem; font-weight: 800; color: #1b4fa8; }
+  .pair .w.check { color: #14663a; }
+  .pair .arrow { font-size: 1.3rem; color: #9bb6cd; font-weight: 800; }
+
+  /* Финал */
+  .thanks {
+    text-align: center;
+    font-size: clamp(1.4rem, 2vw + .7rem, 2.4rem);
+    font-weight: 900;
+    letter-spacing: -.5px;
+    padding: .5em 1em;
+    border-radius: var(--radius);
+    color: #fff;
+    background: linear-gradient(120deg, #2f6fd0, #2c9a5c);
+    box-shadow: 0 14px 34px rgba(47, 111, 208, .25);
+  }
+
+  /* ---------- Панель управления ---------- */
+  .controls {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .75rem clamp(18px, 3.4vw, 64px);
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+  }
+
+  .nav-btn {
+    font: inherit;
+    font-weight: 800;
+    font-size: .95rem;
+    padding: .6em 1.5em;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #2f6fd0, #2c9a5c);
+    box-shadow: 0 8px 20px rgba(47, 111, 208, .24);
+    transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    white-space: nowrap;
+  }
+  .nav-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(47, 111, 208, .32); }
+  .nav-btn:active:not(:disabled) { transform: translateY(0); }
+  .nav-btn:disabled { opacity: .35; cursor: default; box-shadow: none; }
+
+  .counter-wrap { display: flex; flex-direction: column; align-items: center; gap: .15em; }
+
+  .counter {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0b2a45;
+    font-variant-numeric: tabular-nums;
+    background: #eef4fb;
+    border: 1px solid #d7e5f4;
+    border-radius: 999px;
+    padding: .3em 1.1em;
+  }
+  .counter .total { color: #7b95ab; font-weight: 700; }
+
+  .hint {
+    font-size: .72rem;
+    font-weight: 600;
+    color: #8ba4b8;
+    letter-spacing: .02em;
+  }
+
+  @media (max-width: 620px) {
+    .hint { display: none; }
+    .nav-btn { padding: .55em 1em; font-size: .85rem; }
+    .title-row { align-items: flex-start; }
+    .hero-art { width: 92px; }
+    .stress-game { grid-template-columns: 1fr; }
+    .game-row { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  :root {
+    --ink: #203d3b;
+    --ink-soft: #607875;
+    --blue: #265c9b;
+    --blue-bg: #edf5ff;
+    --blue-line: #5a91d1;
+    --green: #286541;
+    --green-bg: #eff8eb;
+    --green-line: #72a65d;
+    --line: #e2e9dc;
+    --radius: 24px;
+  }
+
+  body {
+    background: #f0f3e9;
+    color: var(--ink);
+  }
+
+  body::before {
+    background:
+      radial-gradient(600px 460px at 5% 8%, rgba(255, 202, 105, .22), transparent 70%),
+      radial-gradient(700px 520px at 96% 86%, rgba(111, 172, 131, .2), transparent 70%);
+  }
+
+  .progress { height: 7px; background: #e0e8dc; }
+  .progress-fill { background: linear-gradient(90deg, #f1b84b, #70a55e, #4a87c1); }
+
+  .topbar {
+    position: relative;
+    z-index: 3;
+    flex: 0 0 auto;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 10px clamp(18px, 3.4vw, 64px);
+    background: rgba(255, 255, 255, .86);
+    border-bottom: 1px solid rgba(213, 225, 210, .9);
+    box-shadow: 0 4px 18px rgba(48, 73, 57, .05);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .brand { display: flex; align-items: center; gap: 11px; min-width: max-content; }
+  .brand-mark {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: #fff;
+    background: linear-gradient(145deg, #f3bb52, #df9450);
+    box-shadow: 0 5px 12px rgba(203, 140, 56, .24);
+    font-weight: 900;
+    font-size: 1.2rem;
+  }
+  .brand-name { font-size: .83rem; font-weight: 900; letter-spacing: .1em; color: #35564a; }
+  .brand-note { margin-top: 2px; color: #7d9185; font-size: .72rem; font-weight: 600; }
+
+  .slide-dots { display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .slide-dot {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #dfe8de;
+    border-radius: 50%;
+    background: #f6f8f2;
+    color: #829287;
+    font: inherit;
+    font-size: .68rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+  }
+  .slide-dot:hover { border-color: #9cbd91; color: #426b4c; transform: translateY(-2px); }
+  .slide-dot[aria-current="step"] {
+    border-color: #527f59;
+    background: #527f59;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(67, 115, 77, .24);
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .utility-btn {
+    min-height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
+    border: 1px solid #dce6db;
+    border-radius: 13px;
+    background: #fff;
+    color: #436251;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+  }
+  .utility-btn:hover { background: #f2f7ed; border-color: #a9c39d; transform: translateY(-1px); }
+  .utility-btn:focus-visible, .slide-dot:focus-visible, .nav-btn:focus-visible,
+  .reveal-btn:focus-visible, .syllable-choice:focus-visible {
+    outline: 3px solid #edb84c;
+    outline-offset: 3px;
+  }
+  .utility-icon { font-size: 1rem; line-height: 1; }
+  .utility-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .deck { min-height: 0; }
+  .slide {
+    isolation: isolate;
+    padding: clamp(18px, 3vh, 38px) clamp(18px, 4vw, 72px);
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(115deg, rgba(247, 248, 239, .3), rgba(247, 248, 239, .48)), url("images/slide-bg-01.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .slide:nth-child(2)::before { background-image: linear-gradient(115deg, rgba(247, 248, 239, .3), rgba(247, 248, 239, .48)), url("images/slide-bg-02.png"); background-position: center 54%; }
+  .slide:nth-child(3)::before { background-image: linear-gradient(115deg, rgba(247, 248, 239, .3), rgba(247, 248, 239, .48)), url("images/slide-bg-03.png"); background-position: center 52%; }
+  .slide:nth-child(4)::before { background-image: linear-gradient(115deg, rgba(247, 248, 239, .3), rgba(247, 248, 239, .48)), url("images/slide-bg-04.png"); background-position: center 54%; }
+  .slide:nth-child(5)::before { background-image: linear-gradient(115deg, rgba(247, 248, 239, .3), rgba(247, 248, 239, .48)), url("images/slide-bg-05.png"); background-position: center 52%; }
+  .slide:nth-child(6)::before { background-image: linear-gradient(115deg, rgba(247, 248, 239, .3), rgba(247, 248, 239, .48)), url("images/slide-bg-06.png"); background-position: center 55%; }
+  .slide:nth-child(7)::before { background-image: linear-gradient(115deg, rgba(247, 248, 239, .3), rgba(247, 248, 239, .48)), url("images/slide-bg-07.png"); background-position: center 52%; }
+  .slide:nth-child(8)::before { background-image: linear-gradient(115deg, rgba(247, 248, 239, .3), rgba(247, 248, 239, .48)), url("images/slide-bg-08.png"); background-position: center 55%; }
+
+  .slide-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    gap: clamp(13px, 1.7vh, 22px);
+    padding: clamp(20px, 3vw, 42px);
+    border: 1px solid rgba(255, 255, 255, .88);
+    border-radius: 30px;
+    background: rgba(255, 255, 252, .78);
+    box-shadow: 0 22px 65px rgba(47, 69, 54, .12), 0 3px 12px rgba(47, 69, 54, .05);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .slide-illustrations {
+    display: block;
+    width: min(100%, 520px);
+    height: clamp(62px, 8vh, 84px);
+    margin: -5px 0;
+    overflow: visible;
+    filter: drop-shadow(0 5px 7px rgba(49, 73, 56, .12));
+  }
+  /* OpenMoji contributors, CC BY-SA 4.0: https://openmoji.org/ */
+  .slide-cartoon {
+    display: block;
+    width: clamp(58px, 7vw, 78px);
+    height: clamp(58px, 7vw, 78px);
+    padding: 8px;
+    object-fit: contain;
+    border: 1px solid rgba(255, 255, 255, .92);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .78);
+    box-shadow: 0 7px 16px rgba(49, 73, 56, .11);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .slide-cartoon:hover { transform: translateY(-4px) rotate(-2deg); box-shadow: 0 11px 20px rgba(49, 73, 56, .16); }
+  svg.art-svg, .scene-strip svg { display: none; }
+  img.hero-art { object-fit: contain; }
+
+  .slide-badge {
+    color: #527649;
+    background: #eef5e9;
+    border-color: #d7e6cf;
+    letter-spacing: .045em;
+  }
+  h1.slide-title, h2.slide-title {
+    color: #28443e;
+    background-image: linear-gradient(90deg, #efb64d, #79a96c);
+    background-size: 72% 5px;
+  }
+  .say { border-radius: 19px; line-height: 1.58; }
+  .say.blue { background: #edf5ff; border-left-color: #6192cb; color: #315b87; }
+  .say.green { background: #eff7eb; border-left-color: #80a96c; color: #3e6946; }
+  .say.ask { box-shadow: 0 7px 18px rgba(95, 143, 82, .12); }
+  .chip { border-radius: 14px; background: #fff9e9; }
+  .chip.c-blue { background: #edf5ff; color: #315f91; border-color: #c9ddf3; }
+  .chip.c-green { background: #eff7eb; color: #436d49; border-color: #d1e5c9; }
+
+  .word-card, .syll-card, .ex-card, .quiz-item, .pair, .steps li {
+    border-color: #e5eadd;
+    box-shadow: 0 9px 24px rgba(47, 69, 54, .07);
+  }
+  .word-card, .syll-card, .quiz-item, .pair, .steps li { background: rgba(255, 255, 255, .94); }
+  .word-card:hover { box-shadow: 0 14px 30px rgba(47, 69, 54, .12); }
+  .word-card .word, .syll-word, .steps li, .quiz-word, .ex-word { color: #304b43; }
+  .word-card .word-note, .scene-caption { color: #70847a; }
+  .scene-strip { border-color: #e1e9dc; background: #f8faf4; }
+  .ltr { border-color: #e1e8dd; }
+  .ltr.stress { color: #315f91; background: #edf5ff; border-color: #6697d0; }
+  .syll-split, .ex-note { color: #447a62; }
+  .syll-tag { color: #466c4a; background: #eff7eb; }
+  .definition {
+    border-color: #cadfc2;
+    background: linear-gradient(135deg, #eff6e9, #fff5dc);
+    color: #3e6247;
+  }
+  .step-num { background: linear-gradient(135deg, #e5ac45, #78a76a); }
+  .stress-game { border-color: #d8e6d2; background: linear-gradient(135deg, #f5f8ee, #eef5fb); }
+  .game-word, .syllable-choice { color: #315f91; }
+  .syllable-choice { border-color: #d1e0ee; }
+  .syllable-choice:hover { background: #eff6ff; }
+  .reveal-btn {
+    border-color: #648e62;
+    color: #426b47;
+    box-shadow: 0 7px 18px rgba(83, 128, 77, .15);
+  }
+  .reveal-btn:hover { background: #f0f7ea; }
+  .reveal-btn.is-open, .nav-btn {
+    background: linear-gradient(135deg, #668f60, #4e7893);
+  }
+  .thanks {
+    background: linear-gradient(120deg, #6d965e, #4e8192);
+    box-shadow: 0 14px 34px rgba(76, 125, 102, .23);
+  }
+
+  .controls {
+    padding: 12px clamp(18px, 3.4vw, 64px);
+    background: rgba(255, 255, 255, .9);
+    border-top-color: #e1e9dc;
+    box-shadow: 0 -5px 22px rgba(47, 69, 54, .04);
+  }
+  .nav-btn { box-shadow: 0 7px 18px rgba(83, 128, 77, .2); }
+  .nav-btn:hover:not(:disabled) { box-shadow: 0 10px 24px rgba(83, 128, 77, .27); }
+  .counter { color: #385648; background: #f1f5eb; border-color: #e0e8d9; }
+  .counter .total, .hint { color: #829387; }
+
+  @media (max-width: 760px) {
+    .topbar { flex-wrap: wrap; justify-content: center; gap: 8px 14px; padding-block: 9px; }
+    .brand { margin-right: auto; }
+    .slide-dots { order: 3; width: 100%; }
+    .top-actions { margin-left: auto; }
+    .utility-btn { width: 40px; padding: 0; }
+    .utility-btn .utility-label { display: none; }
+  }
+  @media (max-width: 480px) {
+    .brand-note { display: none; }
+    .brand-mark { width: 38px; height: 38px; }
+    .slide-dot { width: 27px; height: 27px; }
+    .slide-inner { padding: 20px 16px; border-radius: 22px; }
+    .slide-cartoon { width: 52px; height: 52px; padding: 6px; border-radius: 15px; }
+    .slide-illustrations { gap: 7px; }
+    .slide { padding-inline: 12px; }
+    .controls { gap: 8px; padding-inline: 12px; }
+    .counter { padding-inline: .75em; }
+  }
+
+  html { font-size: clamp(16px, .62vw + 10px, 22px); }
+  h1.slide-title { font-size: clamp(1.7rem, 2.5vw + .55rem, 3rem); }
+  h2.slide-title { font-size: clamp(1.48rem, 1.8vw + .6rem, 2.2rem); }
+  .say { font-size: 1.18rem; line-height: 1.62; }
+  .slide-badge { font-size: .88rem; }
+  .word-card .word { font-size: clamp(1.5rem, 1.5vw + .85rem, 2rem); }
+  .word-card .word-note, .scene-caption { font-size: 1rem; }
+  .chip { font-size: 1.25rem; }
+  .ltr { font-size: 1.5rem; }
+  .syll-word { font-size: 1.5rem; }
+  .syll-split { font-size: 1.2rem; }
+  .syll-tag { font-size: .94rem; }
+  .steps li { font-size: 1.15rem; }
+  .ex-word { font-size: 1.45rem; }
+  .ex-note { font-size: 1.05rem; }
+  .quiz-word { font-size: 1.2rem; }
+  .quiz-answer { font-size: 1.08rem; }
+  .game-title { font-size: 1.15rem; }
+  .game-word { font-size: 1.15rem; }
+  .syllable-choice { font-size: 1rem; }
+  .game-feedback { font-size: 1.05rem; }
+  .slide-inner { gap: clamp(10px, 1.2vh, 16px); padding: clamp(18px, 2.4vw, 32px); }
+  .hero-art { width: clamp(88px, 8.5vw, 112px); }
+  @media (max-width: 480px) {
+    .slide-inner { gap: 12px; padding: 16px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">Я</span>
+    <div>
+      <div class="brand-name">ШКОЛА СЛОВ</div>
+      <div class="brand-note">Урок-путешествие</div>
+    </div>
+  </div>
+  <div class="slide-dots" id="slideDots" role="group" aria-label="Переход к слайду">
+    <button class="slide-dot" type="button" data-slide="0" aria-label="Слайд 1" aria-current="step">1</button>
+    <button class="slide-dot" type="button" data-slide="1" aria-label="Слайд 2">2</button>
+    <button class="slide-dot" type="button" data-slide="2" aria-label="Слайд 3">3</button>
+    <button class="slide-dot" type="button" data-slide="3" aria-label="Слайд 4">4</button>
+    <button class="slide-dot" type="button" data-slide="4" aria-label="Слайд 5">5</button>
+    <button class="slide-dot" type="button" data-slide="5" aria-label="Слайд 6">6</button>
+    <button class="slide-dot" type="button" data-slide="6" aria-label="Слайд 7">7</button>
+    <button class="slide-dot" type="button" data-slide="7" aria-label="Слайд 8">8</button>
+  </div>
+  <div class="top-actions">
+    <button class="utility-btn" id="speakBtn" type="button" aria-label="Озвучить слайд">
+      <span class="utility-icon" aria-hidden="true">🔊</span><span class="utility-label">Озвучить</span>
+    </button>
+    <button class="utility-btn" id="fullscreenBtn" type="button" aria-label="Полноэкранный режим">
+      <span class="utility-icon" aria-hidden="true">⛶</span><span class="utility-label">На весь экран</span>
+    </button>
+  </div>
+  <span class="utility-status" id="utilityStatus" aria-live="polite"></span>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- ============ СЛАЙД 1 ============ -->
+  <section class="slide active">
+    <div class="slide-inner">
+      <span class="slide-badge">Русский язык · 2 класс</span>
+      <svg class="slide-illustrations" viewBox="0 0 520 100" aria-hidden="true">
+        <circle cx="460" cy="27" r="15" fill="#ffd46a"/>
+        <path d="M25 86h470" stroke="#88a866" stroke-width="5" stroke-linecap="round"/>
+        <path d="M69 84V48m0 9L54 43m15 17 18-21" fill="none" stroke="#82603e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M37 48q8-23 27-10 15-18 29 1 17-3 15 13-27 12-71 1Z" fill="#76a65d"/>
+        <path d="M42 86q8-18 19 0m18 0q8-20 18 0m26 0q9-22 18 0" fill="none" stroke="#91b872" stroke-width="4" stroke-linecap="round"/>
+        <g stroke="#99532f" stroke-width="3">
+          <path d="M211 52q5-24 32-24t32 24v24q-7 14-32 14t-32-14Z" fill="#d87937"/>
+          <path d="m219 39-8-16 20 8m38 8 8-16-20 8" fill="#f3a448"/>
+          <path d="M217 54q26-16 52 0-5 25-26 25t-26-25Z" fill="#ffe5b6" stroke="none"/>
+        </g>
+        <ellipse cx="231" cy="56" rx="3" ry="4" fill="#3c4234"/><ellipse cx="255" cy="56" rx="3" ry="4" fill="#3c4234"/>
+        <path d="m238 65 5 4 5-4m-5 4q-5 7-10 1m10-1q5 7 10 1" fill="none" stroke="#99532f" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M321 79q20-25 43 0 22-24 43 0" fill="none" stroke="#5689a8" stroke-width="4" stroke-linecap="round"/>
+        <path d="M379 79v-30m0 12q-19-3-19-19 18-1 19 19m0 8q18-4 18-21-17 0-18 21" fill="#6e9a63" stroke="#527c52" stroke-width="2"/>
+        <path d="M470 71v-23m0 8q-13-3-13-15 13-1 13 15m0 8q13-4 13-16-13 0-13 16" fill="#6e9a63" stroke="#527c52" stroke-width="2"/>
+      </svg>
+      <div class="title-row">
+        <h1 class="slide-title">Ударные и безударные гласные звуки</h1>
+        <img class="hero-art" src="images/lion.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="chips">
+        <span class="chip c-blue">А</span>
+        <span class="chip c-green">О</span>
+        <span class="chip c-blue">У</span>
+        <span class="chip c-green">И</span>
+        <span class="chip c-blue">Э</span>
+        <span class="chip c-green">Ы</span>
+      </div>
+
+      <p class="say blue">
+        Ребята, сегодня на уроке мы поговорим о гласных звуках. Вы уже знаете, что гласные звуки
+        можно петь и тянуть и что они есть в каждом слове. Но оказывается, один гласный звук в слове
+        всегда звучит сильнее и громче остальных. Сегодня мы узнаем, как это называется и почему
+        это так важно.
+      </p>
+
+      <p class="say green">
+        Мы научимся находить ударение в слове, узнаем, чем ударный гласный звук отличается
+        от безударного, и поймём, зачем ударение нужно, когда мы пишем слова. А в конце урока
+        нас ждут небольшие задания — мы проверим, как вы всё запомнили. Слушайте внимательно
+        и помогайте друг другу.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 2 ============ -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="slide-badge">Слайд 2</span>
+      <svg class="slide-illustrations" viewBox="0 0 520 100" aria-hidden="true">
+        <path d="M24 86h465" stroke="#8daa6a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M84 83V43l19-14 19 14v40m-38-31H71v31m64-31h-13v31" fill="#efcb7b" stroke="#946c45" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M94 44V29h18v15m-30-2V30l21-17 21 17v12" fill="#e99d5a" stroke="#946c45" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M97 83V66q6-11 12 0v17m-31-26h9m38 0h9" fill="#8bb4d3" stroke="#946c45" stroke-width="2"/>
+        <path d="M184 83V57a27 27 0 0 1 54 0v26" fill="none" stroke="#6b8eb2" stroke-width="8" stroke-linecap="round"/>
+        <rect x="177" y="58" width="68" height="38" rx="10" fill="#f2c65e" stroke="#936d3f" stroke-width="3"/>
+        <circle cx="211" cy="73" r="5" fill="#936d3f"/><path d="M211 77v9" stroke="#936d3f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M310 85h145m-130-9q15-24 30 0 15-24 30 0 15-24 30 0" fill="none" stroke="#74a16a" stroke-width="4" stroke-linecap="round"/>
+        <path d="m379 28 5 12 13 1-10 8 3 12-11-7-11 7 3-12-10-8 13-1Z" fill="#f4c652"/>
+        <circle cx="459" cy="36" r="11" fill="#f4d57c"/><path d="M454 36h10m-5-5v10" stroke="#a27e46" stroke-width="2"/>
+      </svg>
+      <h2 class="slide-title">Почему ударение важно?</h2>
+
+      <div class="word-cards">
+        <div class="word-card">
+          <svg class="art-svg" viewBox="0 0 140 110" aria-hidden="true">
+            <!-- башня слева -->
+            <rect x="8" y="38" width="24" height="62" rx="4" fill="#dbe9ff" stroke="#3f78c8" stroke-width="3"/>
+            <rect x="10" y="30" width="8" height="10" rx="2" fill="#dbe9ff" stroke="#3f78c8" stroke-width="3"/>
+            <rect x="22" y="30" width="8" height="10" rx="2" fill="#dbe9ff" stroke="#3f78c8" stroke-width="3"/>
+            <!-- башня справа -->
+            <rect x="108" y="38" width="24" height="62" rx="4" fill="#dbe9ff" stroke="#3f78c8" stroke-width="3"/>
+            <rect x="110" y="30" width="8" height="10" rx="2" fill="#dbe9ff" stroke="#3f78c8" stroke-width="3"/>
+            <rect x="122" y="30" width="8" height="10" rx="2" fill="#dbe9ff" stroke="#3f78c8" stroke-width="3"/>
+            <!-- зубцы стены -->
+            <rect x="36" y="46" width="14" height="12" rx="2" fill="#dbe9ff" stroke="#3f78c8" stroke-width="3"/>
+            <rect x="56" y="46" width="14" height="12" rx="2" fill="#dbe9ff" stroke="#3f78c8" stroke-width="3"/>
+            <rect x="76" y="46" width="14" height="12" rx="2" fill="#dbe9ff" stroke="#3f78c8" stroke-width="3"/>
+            <rect x="96" y="46" width="14" height="12" rx="2" fill="#dbe9ff" stroke="#3f78c8" stroke-width="3"/>
+            <!-- стена -->
+            <rect x="32" y="56" width="76" height="44" rx="4" fill="#eaf3ff" stroke="#3f78c8" stroke-width="3"/>
+            <!-- ворота -->
+            <path d="M58 100 V82 a12 12 0 0 1 24 0 v18 z" fill="#9dc0ee" stroke="#3f78c8" stroke-width="3"/>
+            <!-- флажок -->
+            <line x1="70" y1="18" x2="70" y2="46" stroke="#3f78c8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70 18 l16 6 -16 6 z" fill="#2c9a5c"/>
+          </svg>
+          <div class="word">за́мок</div>
+          <div class="word-note">большой дом с башнями</div>
+        </div>
+
+        <div class="word-card">
+          <svg class="art-svg" viewBox="0 0 140 110" aria-hidden="true">
+            <path d="M50 48 V34 a20 20 0 0 1 40 0 v14" fill="none" stroke="#2c9a5c" stroke-width="9" stroke-linecap="round"/>
+            <rect x="34" y="46" width="72" height="54" rx="12" fill="#dcf4e6" stroke="#2c9a5c" stroke-width="3"/>
+            <circle cx="70" cy="68" r="8" fill="#2c9a5c"/>
+            <rect x="66" y="72" width="8" height="18" rx="4" fill="#2c9a5c"/>
+          </svg>
+          <div class="word">замо́к</div>
+          <div class="word-note">маленький, висит на двери</div>
+        </div>
+      </div>
+
+      <p class="say blue">
+        Посмотрите на эти два слова. Они написаны совсем одинаково: з-а-м-о-к. Но если мы произнесём
+        первое слово с ударением на первый слог — за́мок, — то представим большой красивый дом
+        с башнями, где живут люди. А если ударение поставить на второй слог — замо́к, — то речь
+        пойдёт о маленьком замочке, которым мы закрываем дверь.
+      </p>
+
+      <p class="say green">
+        Значит, ударение может менять значение слова! Буквы одни и те же, а слово звучит по-разному,
+        и мы понимаем, о чём идёт речь. Поэтому так важно правильно ставить ударение:
+        за́мок — это здание, а замо́к — это то, чем закрывают дверь. Сравните: за́мок стоит на горе,
+        а замо́к висит на двери.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 3 ============ -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="slide-badge">Слайд 3</span>
+      <svg class="slide-illustrations" viewBox="0 0 520 100" aria-hidden="true">
+        <circle cx="83" cy="45" r="24" fill="#e8b465" stroke="#8c694d" stroke-width="3"/>
+        <ellipse cx="83" cy="45" rx="37" ry="10" fill="none" stroke="#7696b6" stroke-width="3" transform="rotate(-18 83 45)"/>
+        <circle cx="83" cy="45" r="6" fill="#f5d477"/>
+        <path d="M172 24 198 47l-25 25-26-25Z" fill="#e87859" stroke="#9d5847" stroke-width="3" stroke-linejoin="round"/>
+        <path d="m177 30 20 17-20 18-18-18Z" fill="#f7bd78"/>
+        <path d="m151 47-13 7 12 4m34-37 5-13m8 28 13-6" fill="none" stroke="#9d5847" stroke-width="3" stroke-linecap="round"/>
+        <path d="M267 45q20-24 40 0m-34 10q14-17 28 0" fill="none" stroke="#4e8daf" stroke-width="4" stroke-linecap="round"/>
+        <path d="M351 26v52m-18-39h36m-36 19h36m-36 19h36" stroke="#896a4d" stroke-width="4" stroke-linecap="round"/>
+        <path d="m425 35 6 13 14 2-10 9 3 14-13-7-12 7 3-14-10-9 14-2Z" fill="#f1c758"/>
+        <circle cx="487" cy="35" r="4" fill="#e47d67"/><circle cx="474" cy="74" r="4" fill="#75a99a"/>
+      </svg>
+      <h2 class="slide-title">Звук и буква</h2>
+
+      <p class="say blue">
+        Давайте вспомним очень важное различие. Звуки мы произносим и слышим. Когда мы говорим слово,
+        мы слышим звуки. А буквы мы видим и пишем. Когда мы читаем книгу или пишем в тетради,
+        мы встречаем буквы. Ударение относится к гласному звуку: это значит, что один гласный звук
+        в слове мы произносим сильнее и дольше остальных.
+      </p>
+
+      <div class="word-visual" aria-hidden="true">
+        <span class="ltr">в</span>
+        <span class="ltr">о</span>
+        <span class="ltr">д</span>
+        <span class="ltr stress">а́</span>
+      </div>
+
+      <p class="say green">
+        На письме ударение обозначают маленькой наклонной чертой над гласной буквой. Возьмём слово
+        вода́. В нём две гласные буквы — О и А. Мы произносим: ва-да́. Слышите, вторая гласная звучит
+        сильнее? Значит, ударение падает на гласный звук [а], и над буквой А мы ставим знак ударения:
+        вода́.
+      </p>
+      <div class="scene-strip" aria-hidden="true">
+        <svg viewBox="0 0 70 54">
+          <path d="M8 28h8l10-9v25l-10-9H8z" fill="#dcecff" stroke="#2f6fd0" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M34 20q13 8 0 16M41 14q22 14 0 28" fill="none" stroke="#2c9a5c" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="56" cy="11" r="3" fill="#f2b84b"/><circle cx="62" cy="42" r="2.5" fill="#f2b84b"/>
+        </svg>
+        <span class="scene-caption">Прислушайся: какой звук звучит сильнее?</span>
+        <svg viewBox="0 0 70 54">
+          <path d="M12 39V20h46v19M8 40h54" fill="none" stroke="#2f6fd0" stroke-width="4" stroke-linecap="round"/>
+          <path d="M20 20v19m10-19v19m10-19v19m10-19v19" stroke="#2c9a5c" stroke-width="3"/>
+          <path d="m31 8 6-6 6 6" fill="none" stroke="#f2b84b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 4 ============ -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="slide-badge">Слайд 4</span>
+      <svg class="slide-illustrations" viewBox="0 0 520 100" aria-hidden="true">
+        <path d="M34 84h450" stroke="#84a96b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M68 85V42m0 12q-24-2-26-24 24 0 26 24m0 15q23-4 22-27-23 1-22 27" fill="#6e9f65" stroke="#507b50" stroke-width="2"/>
+        <path d="M105 85V31m0 12q-20-4-18-23 20 1 18 23m0 14q19-3 20-23-18 1-20 23" fill="#78aa6a" stroke="#507b50" stroke-width="2"/>
+        <path d="M217 67q0-24 28-24t28 24v16h-56Z" fill="#b9d1db" stroke="#627b80" stroke-width="3"/>
+        <path d="m220 54-12-13q-4 17 13 22m47-9 12-13q4 17-13 22" fill="#f0ddbd" stroke="#627b80" stroke-width="3"/>
+        <circle cx="235" cy="61" r="3" fill="#384b48"/><circle cx="255" cy="61" r="3" fill="#384b48"/>
+        <path d="M351 80q15-19 30 0 15-19 30 0m-55 8h85" fill="none" stroke="#4e99b4" stroke-width="4" stroke-linecap="round"/>
+        <path d="M430 80q10-20 20 0m12 0q10-20 20 0" fill="none" stroke="#4e99b4" stroke-width="4" stroke-linecap="round"/>
+        <path d="m456 25 4 10 11 1-8 7 2 11-9-6-9 6 3-11-9-7 11-1Z" fill="#f2c653"/>
+      </svg>
+      <h2 class="slide-title">Слоги в слове</h2>
+
+      <p class="say blue">
+        Теперь поговорим о слогах. Слог — это часть слова, которую мы произносим одним толчком
+        воздуха. Слоги очень легко почувствовать: скажите слово медленно и хлопните в ладоши
+        на каждый слог. Сколько хлопков — столько слогов.
+      </p>
+
+      <div class="syll-grid">
+        <div class="syll-card">
+          <svg class="art-svg" viewBox="0 0 140 90" aria-hidden="true">
+            <path d="M27 48 18 20l30 14m62 14 9-28-30 14" fill="#e99155" stroke="#9c542f" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M27 52q0-30 43-30t43 30v17H27z" fill="#f3a268" stroke="#9c542f" stroke-width="4"/>
+            <path d="M30 52q18-12 40 0 22-12 40 0-5 25-40 25T30 52" fill="#fff1d9"/>
+            <circle cx="54" cy="49" r="3" fill="#26394b"/><circle cx="84" cy="49" r="3" fill="#26394b"/>
+            <path d="m67 58 3 2 3-2" fill="none" stroke="#9c542f" stroke-width="2.5"/>
+          </svg>
+          <div class="syll-word">лиса́</div>
+          <div class="syll-split">ли · са</div>
+          <div class="syll-tag">2 слога</div>
+        </div>
+        <div class="syll-card">
+          <svg class="art-svg" viewBox="0 0 140 90" aria-hidden="true">
+            <path d="M27 34 14 21q-4 21 15 27m84-14 13-13q4 21-15 27" fill="#fff" stroke="#58758b" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M30 51q0-29 40-29t40 29v17H30z" fill="#fff" stroke="#58758b" stroke-width="4"/>
+            <path d="M32 44h76v12H32z" fill="#415e73"/>
+            <circle cx="54" cy="49" r="3" fill="#26394b"/><circle cx="86" cy="49" r="3" fill="#26394b"/>
+            <ellipse cx="70" cy="59" rx="9" ry="6" fill="#f1a5a1"/>
+          </svg>
+          <div class="syll-word">коро́ва</div>
+          <div class="syll-split">ко · ро · ва</div>
+          <div class="syll-tag">3 слога</div>
+        </div>
+        <div class="syll-card">
+          <svg class="art-svg" viewBox="0 0 140 90" aria-hidden="true">
+            <path d="M20 58 29 36h67l18 22v13H20z" fill="#e8f1fd" stroke="#2f6fd0" stroke-width="4" stroke-linejoin="round"/>
+            <path d="m39 39-7 17h30V39zm29 0v17h37L93 39z" fill="#b9d5ef"/>
+            <circle cx="42" cy="72" r="10" fill="#334e63"/><circle cx="98" cy="72" r="10" fill="#334e63"/>
+            <circle cx="42" cy="72" r="4" fill="#fff"/><circle cx="98" cy="72" r="4" fill="#fff"/>
+          </svg>
+          <div class="syll-word">маши́на</div>
+          <div class="syll-split">ма · ши · на</div>
+          <div class="syll-tag">3 слога</div>
+        </div>
+      </div>
+
+      <p class="say green">
+        Запомните важное правило: сколько в слове гласных звуков, столько обычно и слогов.
+        В слове коро́ва три гласные — О, О, А — значит, и три слога: ко-ро-ва. В слове лиса́ две
+        гласные — И и А — и два слога: ли-са. А в слове маши́на гласные А, И, А — три слога:
+        ма-ши-на. Проверить себя просто: считайте гласные.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 5 ============ -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="slide-badge">Слайд 5</span>
+      <svg class="slide-illustrations" viewBox="0 0 520 100" aria-hidden="true">
+        <path d="M52 73a32 32 0 1 1 55 22 30 30 0 0 0 5-40 32 32 0 0 1-60 18Z" fill="#f4c75e"/>
+        <circle cx="77" cy="43" r="2.5" fill="#fff"/><circle cx="126" cy="56" r="3" fill="#fff"/>
+        <path d="m163 47 5 11 12 1-9 8 3 12-11-6-10 6 3-12-9-8 12-1Z" fill="#efc757"/>
+        <path d="M243 83V52h61v31m-54-31V38l23-19 24 19v14m-39 31V66q7-13 14 0v17" fill="#efd081" stroke="#95704a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M259 39V26h27v13" fill="#e58a58" stroke="#95704a" stroke-width="3"/>
+        <path d="M366 82q13-20 26 0 13-20 26 0m-52 8h65" fill="none" stroke="#769e69" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="446" cy="38" r="18" fill="#f5da8a"/><path d="M446 11v-7m0 68v-7m27-27h8m-70 0h8m46-19 6-6m-50 50 6-6m38 0-6-6m-38-38 6 6" stroke="#e5b54d" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h2 class="slide-title">Что такое ударение?</h2>
+
+      <div class="definition">«Ударение — это выделение одного слога в слове голосом».</div>
+
+      <p class="say blue">
+        Тот слог, на который падает ударение, называется ударным. Гласный звук в этом слоге —
+        ударный гласный. Он произносится сильнее и дольше всех остальных гласных в слове.
+        Именно поэтому мы так легко слышим ударный слог: голос на нём как будто поднимается вверх.
+      </p>
+
+      <p class="say green">
+        А гласные звуки в остальных слогах называются безударными. Они звучат слабее и короче.
+        Возьмём слово лиса́. Слушайте: ли-са́. Второй слог звучит громче — он ударный. Значит,
+        гласный [а] здесь ударный, а гласный [и] в первом слоге — безударный. В слове лиса́
+        ударение падает на второй слог.
+      </p>
+
+      <div class="word-visual" aria-hidden="true">
+        <span class="ltr">л</span>
+        <span class="ltr">и</span>
+        <span class="ltr">с</span>
+        <span class="ltr stress">а́</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 6 ============ -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="slide-badge">Слайд 6</span>
+      <svg class="slide-illustrations" viewBox="0 0 520 100" aria-hidden="true">
+        <path d="M37 87h452" stroke="#71965f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M65 85V27m0 21Q37 43 39 15q28 1 26 33m0 10q27-5 28-33-28 2-28 33m-8 9Q46 62 47 45q18 1 18 18" fill="#6c9e61" stroke="#4e7651" stroke-width="2"/>
+        <path d="M114 85V39m0 15q-20-4-18-24 20 1 18 24m0 12q20-4 20-25-20 1-20 25" fill="#82ac6e" stroke="#557e52" stroke-width="2"/>
+        <path d="M198 27q24 0 24 23 0 16-14 21l-2 16-17-10q-18-8-15-28 2-22 24-22Z" fill="#cf8a51" stroke="#825b3b" stroke-width="3"/>
+        <circle cx="190" cy="50" r="3" fill="#3c4234"/><circle cx="207" cy="50" r="3" fill="#3c4234"/>
+        <path d="M191 62q8 8 16 0" fill="none" stroke="#825b3b" stroke-width="3" stroke-linecap="round"/>
+        <path d="M310 85 364 42l55 43" fill="#c6d9d4" stroke="#628c83" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M337 64q27 13 54 0v21h-54Z" fill="#78afbd"/>
+        <path d="M442 35v42m0-31 18-14m-18 25-16-13m16 26 19-16" fill="none" stroke="#608751" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="466" cy="21" r="7" fill="#f3c65a"/>
+      </svg>
+      <h2 class="slide-title">Как найти ударение?</h2>
+
+      <ol class="steps">
+        <li><span class="step-num">1</span><span>Произнеси слово вслух.</span></li>
+        <li><span class="step-num">2</span><span>Послушай, какой слог выделяется голосом.</span></li>
+        <li><span class="step-num">3</span><span>Найди гласный звук в этом слоге.</span></li>
+        <li><span class="step-num">4</span><span>Определи, какая гласная ударная.</span></li>
+      </ol>
+
+      <p class="say blue">
+        Давайте потренируемся вместе. Первое слово — трава́. Произносим медленно: тра-ва́.
+        Второй слог звучит громче, значит, ударение падает на него, а ударная гласная — А.
+        Второе слово — маши́на. Произносим: ма-ши́-на. Голос выделяет второй слог, ударная
+        гласная — И.
+      </p>
+
+      <div class="example-row">
+        <div class="ex-card">
+          <span class="ex-word">трава́</span>
+          <span class="ex-note">тра-ва́ → ударная А</span>
+        </div>
+        <div class="ex-card">
+          <span class="ex-word">маши́на</span>
+          <span class="ex-note">ма-ши́-на → ударная И</span>
+        </div>
+      </div>
+
+      <div class="stress-game" id="stressGame">
+        <div class="game-title">🎯 Найди ударный слог</div>
+        <div class="game-row" data-answer="1">
+          <span class="game-word">лиса́</span>
+          <div class="syllable-choices">
+            <button class="syllable-choice" type="button" data-index="0">ли</button>
+            <button class="syllable-choice" type="button" data-index="1">са́</button>
+          </div>
+        </div>
+        <div class="game-row" data-answer="1">
+          <span class="game-word">маши́на</span>
+          <div class="syllable-choices">
+            <button class="syllable-choice" type="button" data-index="0">ма</button>
+            <button class="syllable-choice" type="button" data-index="1">ши́</button>
+            <button class="syllable-choice" type="button" data-index="2">на</button>
+          </div>
+        </div>
+        <div class="game-feedback" id="gameFeedback" aria-live="polite">Выбери слог в каждом слове.</div>
+      </div>
+
+      <p class="say green ask">
+        А теперь вопрос для вас: на какой слог падает ударение в слове маши́на? Скажите хором
+        вместе со мной: ма-ши́-на — на второй слог. Молодцы!
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 7 ============ -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="slide-badge">Слайд 7 · Задание</span>
+      <svg class="slide-illustrations" viewBox="0 0 520 100" aria-hidden="true">
+        <path d="M36 82 73 57l36 25m-87 5h99" fill="#8bb4ca" stroke="#5d8494" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M64 60V36l10-12 10 12v18m-20-8-12-9v44m44-35-12 9v26" fill="#e8cd80" stroke="#907248" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M161 22q24 0 24 22 0 17-17 20l-7 12-8-13q-16-5-16-20 0-21 24-21Z" fill="#ebaa58" stroke="#946c45" stroke-width="3"/>
+        <circle cx="153" cy="44" r="3" fill="#35443a"/><circle cx="169" cy="44" r="3" fill="#35443a"/>
+        <path d="M156 55q6 5 12 0" fill="none" stroke="#946c45" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M255 73h56l-7 20h-42Z" fill="#f1c551" stroke="#8c7041" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M267 72V49h32v23m-23-23V36h14v13m-11 0-8-8m18 8 8-8" fill="#83a86c" stroke="#65824e" stroke-width="3" stroke-linejoin="round"/>
+        <path d="m284 20 6 13 14 2-10 9 3 14-13-7-12 7 3-14-10-9 14-2Z" fill="#f1c75e"/>
+        <path d="M383 83h84m-74-11q14-18 28 0 14-18 28 0" fill="none" stroke="#79a96c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M431 28q-8 8-4 17 4-9 10-10 6 7 10 1-4-9-16-8Zm-6 18q-5 12 4 17 0-9 8-12 8 4 12-3-7-8-24-2Z" fill="#e88f69"/>
+      </svg>
+      <h2 class="slide-title">Проверим себя</h2>
+
+      <p class="say blue">
+        А теперь давайте проверим, как вы поняли тему. Перед вами пять слов. Прочитайте каждое
+        слово вслух, посчитайте слоги и найдите ударный слог. Не спешите: произносите слово
+        медленно и слушайте, какой слог звучит громче остальных.
+      </p>
+
+      <div class="scene-strip" aria-hidden="true">
+        <svg viewBox="0 0 70 54">
+          <path d="M35 5 54 14v15q0 13-19 20Q16 42 16 29V14z" fill="#e9f7ef" stroke="#2c9a5c" stroke-width="3"/>
+          <path d="m25 28 7 7 14-16" fill="none" stroke="#2c9a5c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="scene-caption">Прочитай, послушай, хлопни на ударном слоге!</span>
+        <svg viewBox="0 0 70 54">
+          <path d="M16 43 25 12l10 15 10-19 10 35z" fill="#e8f1fd" stroke="#2f6fd0" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="25" cy="12" r="4" fill="#f2b84b"/><circle cx="45" cy="8" r="4" fill="#f2b84b"/>
+        </svg>
+      </div>
+
+      <div class="quiz-list" id="quizList">
+        <div class="quiz-item">
+          <div class="quiz-word">1. Корова</div>
+          <div class="quiz-answer">коро́ва — 3 слога, ударение на 2-м слоге, ударная гласная <b>О</b></div>
+        </div>
+        <div class="quiz-item">
+          <div class="quiz-word">2. Берёза</div>
+          <div class="quiz-answer">берёза — 3 слога, ударение на 2-м слоге, ударная гласная <b>Ё</b></div>
+        </div>
+        <div class="quiz-item">
+          <div class="quiz-word">3. Карандаш</div>
+          <div class="quiz-answer">каранда́ш — 3 слога, ударение на последнем слоге, ударная гласная <b>А</b></div>
+        </div>
+        <div class="quiz-item">
+          <div class="quiz-word">4. Пироги</div>
+          <div class="quiz-answer">пироги́ — 3 слога, ударение на последнем слоге, ударная гласная <b>И</b></div>
+        </div>
+        <div class="quiz-item">
+          <div class="quiz-word">5. Ворона</div>
+          <div class="quiz-answer">воро́на — 3 слога, ударение на 2-м слоге, ударная гласная <b>О</b></div>
+        </div>
+      </div>
+
+      <button class="reveal-btn" id="revealBtn" type="button">Показать ответы</button>
+    </div>
+  </section>
+
+  <!-- ============ СЛАЙД 8 ============ -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="slide-badge">Слайд 8</span>
+      <svg class="slide-illustrations" viewBox="0 0 520 100" aria-hidden="true">
+        <path d="M35 83q16-14 32 0 16-14 32 0" fill="none" stroke="#5298b4" stroke-width="4" stroke-linecap="round"/>
+        <path d="M110 82V42m0 19Q88 57 87 36q22 1 23 25m0 10q23-4 23-26-22 1-23 26" fill="#74a666" stroke="#557d4e" stroke-width="2"/>
+        <path d="M198 45v34m0-20q-22-19-24 2 11 14 24 5m0-7q22-21 24 1-10 14-24 6" fill="#e99469" stroke="#8e694e" stroke-width="2.5"/>
+        <path d="M198 45v34" stroke="#8e694e" stroke-width="2"/>
+        <path d="M296 72h92v17h-92Z" fill="#b77945" stroke="#805537" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M288 45h108v29H288Z" fill="#dfaa5b" stroke="#805537" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M288 57h108m-54-12v29m-36-17v17m72-17v17" stroke="#9c6a3d" stroke-width="3"/>
+        <path d="M340 60v10m-5-5h10" stroke="#f8e6ab" stroke-width="3" stroke-linecap="round"/>
+        <path d="M441 80V43m0 12q-23-2-22-24 22 1 22 24m0 16q23-4 23-28-23 1-23 28" fill="#6f9e63" stroke="#50784f" stroke-width="2"/>
+        <path d="M420 85q18-10 36 0 18-10 36 0" fill="none" stroke="#5298b4" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <h2 class="slide-title">Как ударение помогает писать слова?</h2>
+
+      <p class="say blue">
+        Иногда безударную гласную трудно услышать правильно. Мы можем сказать «вада», хотя
+        пишется вода́. Что же делать? На помощь приходит проверочное слово. Нужно изменить слово
+        так, чтобы безударная гласная стала ударной, — тогда мы сразу услышим нужный звук.
+      </p>
+
+      <div class="pair-row">
+        <div class="pair">
+          <span class="w">вода́</span>
+          <span class="arrow">→</span>
+          <span class="w check">во́ды</span>
+        </div>
+        <div class="pair">
+          <span class="w">трава́</span>
+          <span class="arrow">→</span>
+          <span class="w check">тра́вы</span>
+        </div>
+      </div>
+
+      <p class="say green">
+        Смотрите: вода́ — во́ды. В проверочном слове гласная О стала ударной, и мы ясно её слышим.
+        Трава́ — тра́вы. Здесь ударная А, значит, и в слове трава́ нужно писать А. Так проверочное
+        слово помогает нам писать безударные гласные без ошибок.
+      </p>
+      <div class="scene-strip" aria-hidden="true">
+        <svg viewBox="0 0 70 54">
+          <path d="M35 5C29 16 19 25 19 34a16 16 0 0 0 32 0C51 25 41 16 35 5Z" fill="#dcecff" stroke="#2f6fd0" stroke-width="3"/>
+          <path d="M29 36q2 6 8 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="scene-caption">Найди проверочное слово — услышь гласную ясно.</span>
+        <svg viewBox="0 0 70 54">
+          <path d="M35 48V24m0 8Q18 32 18 18q16-2 17 14m0 2q17-1 18-16-16-2-18 14" fill="#e9f7ef" stroke="#2c9a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 48h44" stroke="#9c7545" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="say green">
+        Сегодня мы узнали, что такое ударение, как находить ударный слог и как проверять некоторые
+        безударные гласные.
+      </p>
+
+      <div class="thanks">Спасибо за внимание!</div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="controls">
+  <button class="nav-btn" id="prevBtn" type="button">← Назад</button>
+  <div class="counter-wrap">
+    <div class="counter"><span id="currentNum">1</span> <span class="total">/ 8</span></div>
+    <div class="hint">листайте стрелками ← →</div>
+  </div>
+  <button class="nav-btn" id="nextBtn" type="button">Далее →</button>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var index = 0;
+
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var currentNum = document.getElementById('currentNum');
+  var progressFill = document.getElementById('progressFill');
+  var slideDots = document.getElementById('slideDots');
+  var revealBtn = document.getElementById('revealBtn');
+  var quizList = document.getElementById('quizList');
+  var speakBtn = document.getElementById('speakBtn');
+  var fullscreenBtn = document.getElementById('fullscreenBtn');
+  var utilityStatus = document.getElementById('utilityStatus');
+  var speechActive = false;
+  var speechGeneration = 0;
+
+  function stopSpeech() {
+    speechGeneration++;
+    if (typeof window.speechSynthesis !== 'undefined') {
+      window.speechSynthesis.cancel();
+    }
+    speechActive = false;
+    speakBtn.setAttribute('aria-label', 'Озвучить слайд');
+    speakBtn.querySelector('.utility-label').textContent = 'Озвучить';
+  }
+
+  function showSlide(i) {
+    if (i < 0) { i = 0; }
+    if (i > total - 1) { i = total - 1; }
+    index = i;
+
+    for (var k = 0; k < total; k++) {
+      slides[k].classList.toggle('active', k === index);
+    }
+
+    slides[index].scrollTop = 0;
+
+    currentNum.textContent = String(index + 1);
+    progressFill.style.width = ((index + 1) / total * 100) + '%';
+    var dots = slideDots.querySelectorAll('.slide-dot');
+    for (var d = 0; d < dots.length; d++) {
+      if (d === index) {
+        dots[d].setAttribute('aria-current', 'step');
+      } else {
+        dots[d].removeAttribute('aria-current');
+      }
+    }
+
+    prevBtn.disabled = (index === 0);
+    nextBtn.disabled = (index === total - 1);
+    if (speechActive) { stopSpeech(); }
+  }
+
+  prevBtn.addEventListener('click', function () { showSlide(index - 1); });
+  nextBtn.addEventListener('click', function () { showSlide(index + 1); });
+  slideDots.addEventListener('click', function (e) {
+    var target = e.target;
+    if (target && target.classList.contains('slide-dot')) {
+      showSlide(Number(target.getAttribute('data-slide')));
+    }
+  });
+
+  speakBtn.addEventListener('click', function () {
+    if (speechActive) {
+      stopSpeech();
+      utilityStatus.textContent = 'Озвучивание остановлено.';
+      return;
+    }
+    if (typeof window.speechSynthesis === 'undefined' || typeof window.SpeechSynthesisUtterance === 'undefined') {
+      utilityStatus.textContent = 'В этом браузере озвучивание не поддерживается.';
+      return;
+    }
+    var parts = slides[index].querySelectorAll(
+      '.slide-title, .say, .definition, .word, .word-note, .word-visual, .syll-word, .syll-split, .syll-tag, .steps, .ex-card, .game-title, .game-row, .game-feedback, .scene-caption, .quiz-word, .quiz-answer, .pair, .thanks'
+    );
+    var text = [];
+    for (var p = 0; p < parts.length; p++) {
+      var partText = parts[p].innerText.trim();
+      if (partText) { text.push(partText); }
+    }
+    var utterance = new window.SpeechSynthesisUtterance(text.join('. '));
+    var utteranceGeneration = ++speechGeneration;
+    utterance.lang = 'ru-RU';
+    utterance.onend = function () {
+      if (utteranceGeneration !== speechGeneration) { return; }
+      speechActive = false;
+      speakBtn.setAttribute('aria-label', 'Озвучить слайд');
+      speakBtn.querySelector('.utility-label').textContent = 'Озвучить';
+      utilityStatus.textContent = 'Озвучивание завершено.';
+    };
+    utterance.onerror = function () {
+      if (utteranceGeneration !== speechGeneration) { return; }
+      speechActive = false;
+      speakBtn.setAttribute('aria-label', 'Озвучить слайд');
+      speakBtn.querySelector('.utility-label').textContent = 'Озвучить';
+      utilityStatus.textContent = 'Не удалось озвучить слайд.';
+    };
+    speechActive = true;
+    speakBtn.setAttribute('aria-label', 'Остановить озвучивание');
+    speakBtn.querySelector('.utility-label').textContent = 'Остановить';
+    utilityStatus.textContent = 'Озвучивание слайда.';
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  });
+
+  fullscreenBtn.addEventListener('click', function () {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().then(function () {
+          utilityStatus.textContent = 'Включён полноэкранный режим.';
+        }).catch(function () {
+          utilityStatus.textContent = 'Не удалось включить полноэкранный режим.';
+        });
+      } else {
+        utilityStatus.textContent = 'Полноэкранный режим не поддерживается.';
+      }
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(function () {
+        utilityStatus.textContent = 'Не удалось выйти из полноэкранного режима.';
+      });
+    }
+  });
+  document.addEventListener('fullscreenchange', function () {
+    var expanded = Boolean(document.fullscreenElement);
+    fullscreenBtn.setAttribute('aria-label', expanded ? 'Выйти из полноэкранного режима' : 'Полноэкранный режим');
+    fullscreenBtn.querySelector('.utility-label').textContent = expanded ? 'Обычный экран' : 'На весь экран';
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      showSlide(index + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      showSlide(index - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      showSlide(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      showSlide(total - 1);
+    }
+  });
+
+  /* Кнопка «Показать ответы» */
+  if (revealBtn && quizList) {
+    revealBtn.addEventListener('click', function () {
+      var opened = quizList.classList.toggle('revealed');
+      revealBtn.textContent = opened ? 'Скрыть ответы' : 'Показать ответы';
+      revealBtn.classList.toggle('is-open', opened);
+    });
+  }
+
+  var stressGame = document.getElementById('stressGame');
+  var gameFeedback = document.getElementById('gameFeedback');
+  if (stressGame && gameFeedback) {
+    stressGame.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || !target.classList.contains('syllable-choice')) { return; }
+      var row = target.parentNode.parentNode;
+      var choices = row.querySelectorAll('.syllable-choice');
+      for (var c = 0; c < choices.length; c++) {
+        choices[c].classList.remove('correct', 'incorrect');
+        choices[c].setAttribute('aria-pressed', 'false');
+      }
+
+      var isCorrect = target.getAttribute('data-index') === row.getAttribute('data-answer');
+      target.classList.add(isCorrect ? 'correct' : 'incorrect');
+      target.setAttribute('aria-pressed', 'true');
+
+      var rows = stressGame.querySelectorAll('.game-row');
+      var complete = true;
+      for (var r = 0; r < rows.length; r++) {
+        var selected = rows[r].querySelector('.syllable-choice[aria-pressed="true"]');
+        if (!selected || selected.getAttribute('data-index') !== rows[r].getAttribute('data-answer')) {
+          complete = false;
+        }
+      }
+      gameFeedback.classList.toggle('success', complete);
+      gameFeedback.classList.toggle('try-again', !isCorrect);
+      gameFeedback.textContent = complete ? 'Отлично! Ты нашёл ударные слоги!' :
+        (isCorrect ? 'Верно! Продолжай искать.' : 'Попробуй ещё раз: произнеси слово вслух.');
+    });
+  }
+
+  /* Свайпы для сенсорных экранов */
+  var touchStartX = 0;
+  var touchStartY = 0;
+
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { return; }
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (e.changedTouches.length !== 1) { return; }
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = e.changedTouches[0].clientY - touchStartY;
+
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (dx < 0) { showSlide(index + 1); } else { showSlide(index - 1); }
+    }
+  }, { passive: true });
+
+  showSlide(0);
+})();
+</script>
+</body>
+</html>
